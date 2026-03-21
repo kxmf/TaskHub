@@ -38,7 +38,7 @@ public interface IUserRepository
     /// <param name="name">Имя пользователя</param>
     /// <param name="lastActivityUtc">Дата и время последней активности в UTC</param>
     /// <param name="cancellationToken">Токен отмены</param>
-    Task SetUserNameAsync(Guid userId, string name, DateTimeOffset lastActivityUtc, CancellationToken cancellationToken);
+    System.Threading.Tasks.Task SetUserNameAsync(Guid userId, string name, DateTimeOffset lastActivityUtc, CancellationToken cancellationToken);
 
     /// <summary>
     /// Удалить пользователя по идентификатору
@@ -52,5 +52,5 @@ public interface IUserRepository
     /// Удалить всех пользователей
     /// </summary>
     /// <param name="cancellationToken">Токен отмены</param>
-    Task DeleteAllUsersAsync(CancellationToken cancellationToken);
+    System.Threading.Tasks.Task DeleteAllUsersAsync(CancellationToken cancellationToken);
 }
