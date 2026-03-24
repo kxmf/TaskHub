@@ -54,7 +54,7 @@ public sealed class UserRepository : IUserRepository
     }
 
     /// <inheritdoc />
-    public async Task SetUserNameAsync(Guid userId, string name, DateTimeOffset lastActivityUtc, CancellationToken cancellationToken)
+    public async System.Threading.Tasks.Task SetUserNameAsync(Guid userId, string name, DateTimeOffset lastActivityUtc, CancellationToken cancellationToken)
     {
         var user = await _dbContext.Users.FirstOrDefaultAsync(x => x.Id == userId, cancellationToken);
         if (user is null)
@@ -93,7 +93,7 @@ public sealed class UserRepository : IUserRepository
     }
 
     /// <inheritdoc />
-    public async Task DeleteAllUsersAsync(CancellationToken cancellationToken)
+    public async System.Threading.Tasks.Task DeleteAllUsersAsync(CancellationToken cancellationToken)
     {
         var users = await _dbContext.Users.ToListAsync(cancellationToken);
         if (users.Count is 0)
