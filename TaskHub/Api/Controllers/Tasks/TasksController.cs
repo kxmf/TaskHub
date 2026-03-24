@@ -1,3 +1,4 @@
+using Api.Attributes;
 using Api.Controllers.Tasks.Request;
 using Api.Controllers.Tasks.Response;
 using Api.UseCases.Tasks.Interfaces;
@@ -56,8 +57,8 @@ public sealed class TasksController : ControllerBase
     /// <param name="id">Идентификатор задачи</param>
     /// <param name="cancellationToken">Токен отмены</param>
     /// <returns>Задача или 404, если задача не найдена</returns>
-    [HttpGet("{id:guid}")]
-    public async Task<ActionResult<TaskResponse>> GetTaskByIdAsync([FromRoute] Guid id, CancellationToken cancellationToken)
+    [HttpGet("{id}")]
+    public async Task<ActionResult<TaskResponse>> GetTaskByIdAsync([FromRoute][FromRouteTaskId] Guid id, CancellationToken cancellationToken)
     {
         var taskResponse = await _taskUseCase.GetTaskByIdAsync(id, cancellationToken);
 
