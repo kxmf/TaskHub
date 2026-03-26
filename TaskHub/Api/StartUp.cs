@@ -1,3 +1,4 @@
+using Api.Filters;
 using Api.UseCases.Tasks;
 using Api.UseCases.Tasks.Interfaces;
 using Api.UseCases.Users;
@@ -41,6 +42,9 @@ public sealed class Startup
         
         services.AddScoped<IManageUserUseCase, ManageUserUseCase>();
         services.AddScoped<IManageTaskUseCase, ManageTaskUseCase>();
+        services.AddScoped<RequestLoggingFilter>();
+        services.AddScoped<ValidateCreateTaskRequestFilter>();
+        services.AddScoped<ValidateSetTaskTitleRequestFilter>();
         
         services.AddCors(options =>
         {

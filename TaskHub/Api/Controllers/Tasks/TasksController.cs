@@ -2,6 +2,8 @@ using Api.Controllers.Tasks.Request;
 using Api.Controllers.Tasks.Response;
 using Api.UseCases.Tasks.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Api.Filters;
+using Serilog.Core;
 
 namespace Api.Controllers.Tasks;
 
@@ -10,6 +12,8 @@ namespace Api.Controllers.Tasks;
 /// </summary>
 [ApiController]
 [Route("tasks")]
+[StudentInfoHeadersFilter]
+[ServiceFilter(typeof(RequestLoggingFilter))]
 public sealed class TasksController : ControllerBase
 {
     /// <summary>
@@ -29,6 +33,7 @@ public sealed class TasksController : ControllerBase
     /// <param name="cancellationToken">Токен отмены</param>
     /// <returns>Созданная задача</returns>
     [HttpPost]
+    [ServiceFilter(typeof(ValidateCreateTaskRequestFilter))]
     public async Task<ActionResult<TaskResponse>> CreateTaskAsync(
         [FromBody] CreateTaskRequest? request,
         CancellationToken cancellationToken)
@@ -75,6 +80,7 @@ public sealed class TasksController : ControllerBase
     /// <param name="cancellationToken">Токен отмены</param>
     /// <returns>204 при успехе или 400 при неверном запросе</returns>
     [HttpPut("{id:guid}/title")]
+    [ServiceFilter(typeof(ValidateSetTaskTitleRequestFilter))]
     public async Task<IActionResult> SetTaskTitleAsync(
         [FromRoute] Guid id,
         [FromBody] SetTaskTitleRequest? request,
