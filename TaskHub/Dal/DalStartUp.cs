@@ -1,4 +1,5 @@
-﻿using Dal.Context;
+﻿using System.Runtime.Serialization;
+using Dal.Context;
 using Dal.Repositories;
 using Dal.Repositories.Interfaces;
 using DatabaseLibrary;
@@ -18,6 +19,8 @@ public static class DalStartUp
     public static void AddDal(this IServiceCollection services)
     {
         services.AddDatabase<UserDbContext>();
+        services.AddDatabase<TaskDbContext>();
         services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<ITaskRepository, TaskRepository>();
     }
 }
